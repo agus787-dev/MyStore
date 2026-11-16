@@ -54,6 +54,8 @@ To regenerate public inputs, run `uv run extract_personas.py`, `uv run make_cust
 
 ## Sources and limits
 
+Initial PPO v1 training completed 1,861,632 steps in 441 seconds on CPU. On the fixed evaluation episodes, mean profit was 35,701,920 KRW versus 33,731,280 KRW for the stock-aware rule. These are results for the assumed model and fixed evaluation seed, not real-store performance claims. See [the evaluation summary](results/summary_v1.md) for waste, shortages, reputation and action counts.
+
 - **NVIDIA, [Nemotron-Personas-Korea](https://huggingface.co/datasets/nvidia/Nemotron-Personas-Korea), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**, pinned revision `ada0f5b53a38bb5a30cce09358adde883c1ab63a`. Personas are entirely synthetic. The selected age range is 19–35; location is all Jinju, not only Gajwa-dong. The eligible pool contains 1,045 workers and no confirmed current students, so the saved sample contains 100 workers. Local changes include selection, English summaries and assumed traits. Korean source descriptions are preserved.
 - **[Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api), CC BY 4.0**: ERA5 reanalysis at geocoded Jinju-si coordinates 35.19278, 128.08472, daily 2016–2025 in Asia/Seoul. These are modeled historical estimates, not station observations. Source parameters and versions are saved in `data/external_sources.json`.
 - **[python-holidays](https://holidays.readthedocs.io/)**: Korean public-holiday calendar generated with the version pinned in `uv.lock`.
