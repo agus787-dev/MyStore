@@ -1,0 +1,22 @@
+{
+  "rows": 3653,
+  "request": {
+    "latitude": 35.19278,
+    "longitude": 128.08472,
+    "start_date": "2016-01-01",
+    "end_date": "2025-12-31",
+    "daily": [
+      "temperature_2m_max",
+      "temperature_2m_min",
+      "precipitation_sum",
+      "snowfall_sum"
+    ],
+    "timezone": "Asia/Seoul",
+    "models": "era5"
+  },
+  "weather_source": "Open-Meteo ERA5 historical reanalysis; CC BY 4.0",
+  "holiday_source": "python-holidays KR",
+  "holidays_version": "0.108",
+  "openmeteo_requests_version": "1.7.5",
+  "vacation": "assumed Jan-Feb and Jul-Aug; generated in env.py"
+}

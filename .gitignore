@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+results/*
+!results/logs/
+!results/validation.md
+!results/summary_v1.md
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*.json
+raw_data/
+data/raw/
