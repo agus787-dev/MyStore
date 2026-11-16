@@ -18,7 +18,8 @@ On macOS, double-click `run.command` to open the same menu. The menu contains:
 2. Trial training v1.
 3. Main training v1 (uses the saved trial timing).
 4. Evaluate trained v1 (requires the local saved model).
-0. Exit.
+
+Choose `0` to exit.
 
 Run a trial before main training. Main training uses PPO on CPU, a measured time budget and a wall-clock guard. Evaluation uses fixed, separate dates and seeds. Every run creates a distinct folder and appends the history; existing archives stay intact. Large local training outputs and models are excluded from Git. A new clone must train locally before choosing trained-policy evaluation.
 
