@@ -12,7 +12,7 @@ import numpy as np
 from gymnasium import spaces
 
 from config import ROOT, EPISODE_DAYS, TRAIN_START, TRAIN_END, RAIN_MM, VACATION_MONTHS
-from reward import calculate_reward
+from reward import REWARD_VERSION, calculate_reward
 
 # Section 2 assumption block. Episode/date settings live only in config.py.
 ACTIONS_KG = (0, 5, 10, 15)  # Morning preparation.
@@ -35,8 +35,9 @@ FLOAT_TOLERANCE = 1e-9  # Arithmetic tolerance, not a behavioral assumption.
 class StoreEnv(gym.Env):
     metadata = {"render_modes": []}
 
-    def __init__(self):
+    def __init__(self, reward_version=REWARD_VERSION):
         super().__init__()
+        self.reward_version = reward_version
         with (ROOT / "data/external_factors.csv").open() as stream:
             self.external = {row["date"]: row for row in csv.DictReader(stream)}
         with (ROOT / "data/customer_traits.csv").open(encoding="utf-8-sig") as stream:
@@ -119,4 +120,5 @@ class StoreEnv(gym.Env):
         self.elapsed += 1
         self.day += timedelta(days=1)
         terminated = self.elapsed == EPISODE_DAYS
-        return self._observation(), calculate_reward(profit), terminated, False, info
+        reward = calculate_reward(profit, waste, self.reward_version)
+        return self._observation(), reward, terminated, False, info

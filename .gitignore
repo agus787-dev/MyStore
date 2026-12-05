@@ -6,6 +6,13 @@ results/*
 !results/logs/
 !results/validation.md
 !results/summary_v1.md
+!results/summary_v2.md
+!results/diagnosis_v1.md
+!results/diagnosis_v1.png
+!results/diagnosis_v2.md
+!results/diagnosis_v2.png
+!results/policy_rules.md
+.presentation-build/
 .env
 .env.*
 !.env.example

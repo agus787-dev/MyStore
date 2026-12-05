@@ -3,47 +3,593 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lavash House — Store Replay</title>
 <style>
-:root{font-family:system-ui,sans-serif;color:#173f40;--teal:#176766;--muted:#647776;--red:#b84a40}*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#dce9df}canvas{display:block;width:100vw;height:100vh}.card{position:fixed;padding:16px;background:#fffffff0;border:1px solid #ffffffa0;border-radius:16px;box-shadow:0 8px 32px #183c4020;backdrop-filter:blur(12px)}h1{font-size:21px;letter-spacing:-.6px;margin:0 0 5px}h2{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;margin:0 0 12px;color:var(--muted)}small,.muted{color:var(--muted);font-size:11px}.top{top:20px;left:20px;width:272px}.project{top:126px;left:20px;width:272px}.project dl{font-size:12px;margin:12px 0}.project dl div{display:flex;gap:9px;margin:9px 0}.project dt{font-weight:700;width:58px;flex-shrink:0}.project dd{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.toggle{border:0;background:none;padding:0;color:inherit;cursor:pointer;font:inherit;text-align:left;width:100%}.result{top:20px;right:20px;width:292px}.result .big{font-size:29px;letter-spacing:-1px;margin:12px 0 2px}.result .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.stats b{display:block;font-size:17px}.stats span{font-size:10px;color:var(--muted)}select{font:inherit;width:100%;border:1px solid #d5e2dc;background:#f7faf8;color:#173f40;padding:8px;border-radius:7px;margin:4px 0}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #e2aa54;outline-offset:3px}.playback{bottom:20px;left:50%;transform:translateX(-50%);width:min(730px,calc(100vw - 40px));padding:12px 16px}.controls{display:flex;align-items:center;gap:9px}.controls button{border:0;border-radius:7px;background:#e9f0ec;color:#164b4a;padding:8px 13px;font:inherit}.controls #play{background:var(--teal);color:white}.controls select{width:78px;margin:0}.controls .muted{margin-left:auto}.days{display:flex;gap:2px;margin-top:12px;height:16px}.days button{padding:0;flex:1;min-width:0;border:0;background:#77a59b;border-radius:2px}.days button.active{outline:2px solid #163f3f;outline-offset:2px}.legend{display:flex;justify-content:space-between;margin-top:7px;font-size:10px;color:var(--muted)}.positive{color:#26725b}.negative{color:var(--red)}.collapsed .content{display:none}.result.collapsed{width:210px}#status{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:white;padding:20px;border-radius:12px;max-width:500px}.note{font-size:10px;line-height:1.4;margin-top:12px;color:var(--muted)}@media(max-width:850px){.card{padding:11px}.top{left:12px;top:12px;width:220px}.project{top:116px;left:12px;width:220px}.result{right:12px;top:12px;width:230px}.result .big{font-size:24px}.result .stats{gap:8px}.playback{bottom:12px}}@media(max-width:580px){.top{width:205px}.project{top:116px;width:205px}.project dl{font-size:10px}.project dl div{margin:6px 0}.result{top:auto;bottom:118px;width:178px;right:10px}.result .big{font-size:21px}.result .stats{grid-template-columns:1fr 1fr}.result .stats b{font-size:12px}.result .stats span{font-size:9px}.result .note{display:none}.controls button{padding:7px}.controls .muted{display:none}.playback{padding:10px;width:calc(100vw - 20px)}}
+:root{font-family:system-ui,sans-serif;color:#173f40;--teal:#176766;--muted:#647776;--red:#b84a40}*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#dce9df}#scene{display:block;width:100vw;height:100vh}.card{position:fixed;padding:16px;background:#fffffff0;border:1px solid #ffffffa0;border-radius:16px;box-shadow:0 8px 32px #183c4020;backdrop-filter:blur(12px)}h1{font-size:21px;letter-spacing:-.6px;margin:0 0 5px}h2{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;margin:0 0 12px;color:var(--muted)}small,.muted{color:var(--muted);font-size:11px}.top{top:20px;left:20px;width:272px}.project{top:126px;left:20px;width:272px}.project dl{font-size:12px;margin:12px 0}.project dl div{display:flex;gap:9px;margin:9px 0}.project dt{font-weight:700;width:58px;flex-shrink:0}.project dd{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.toggle{border:0;background:none;padding:0;color:inherit;cursor:pointer;font:inherit;text-align:left;width:100%}.result{top:20px;right:20px;width:292px}.result .big{font-size:29px;letter-spacing:-1px;margin:12px 0 2px}.result .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.stats b{display:block;font-size:17px}.stats span{font-size:10px;color:var(--muted)}select{font:inherit;width:100%;border:1px solid #d5e2dc;background:#f7faf8;color:#173f40;padding:8px;border-radius:7px;margin:4px 0}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #e2aa54;outline-offset:3px}.playback{bottom:20px;left:50%;transform:translateX(-50%);width:min(730px,calc(100vw - 40px));padding:12px 16px}.controls{display:flex;align-items:center;gap:9px}.controls button{border:0;border-radius:7px;background:#e9f0ec;color:#164b4a;padding:8px 13px;font:inherit}.controls #play{background:var(--teal);color:white}.controls select{width:78px;margin:0}.controls .muted{margin-left:auto}.days{display:flex;gap:2px;margin-top:12px;height:16px}.days button{padding:0;flex:1;min-width:0;border:0;background:#77a59b;border-radius:2px}.days button.active{outline:2px solid #163f3f;outline-offset:2px}.legend{display:flex;justify-content:space-between;margin-top:7px;font-size:10px;color:var(--muted)}.positive{color:#26725b}.negative{color:var(--red)}.collapsed .content{display:none}.result.collapsed{width:210px}#status{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:white;padding:20px;border-radius:12px;max-width:500px}.note{font-size:10px;line-height:1.4;margin-top:12px;color:var(--muted)}@media(max-width:850px){.card{padding:11px}.top{left:12px;top:12px;width:220px}.project{top:116px;left:12px;width:220px}.result{right:12px;top:12px;width:230px}.result .big{font-size:24px}.result .stats{gap:8px}.playback{bottom:12px}}@media(max-width:580px){.top{width:205px}.project{top:116px;width:205px}.project dl{font-size:10px}.project dl div{margin:6px 0}.result{top:auto;bottom:118px;width:178px;right:10px}.result .big{font-size:21px}.result .stats{grid-template-columns:1fr 1fr}.result .stats b{font-size:12px}.result .stats span{font-size:9px}.result .note{display:none}.controls button{padding:7px}.controls .muted{display:none}.playback{padding:10px;width:calc(100vw - 20px)}}
+/* Result cards scroll independently so the scene and playback controls stay in view. */
+.result{width:min(420px,calc(100vw - 40px));max-height:calc(100dvh - 158px);overflow:auto}
+.record-selectors{display:grid;grid-template-columns:1.15fr 1fr;gap:0 8px;margin:10px 0 4px}
+.record-selectors .episode-choice{grid-column:1/-1}
+.record-selectors label{display:block;min-width:0}
+.record-selectors select{font-size:12px;padding:6px;min-width:0}
+.result .note{display:block;margin:6px 0 9px}
+.metric-comparison{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums}
+.metric-comparison caption{text-align:left;margin:5px 0;color:var(--muted);font-size:11px}
+.metric-comparison th,.metric-comparison td{border-bottom:1px solid #e2ebe6;padding:4px 3px;text-align:right;overflow-wrap:anywhere}
+.metric-comparison th:first-child{text-align:left;width:35%}
+.metric-comparison thead{color:var(--muted)}
+.metric-comparison tbody th{font-weight:500}
+.metric-comparison .profit-row td{font-size:clamp(11px,1.8vw,15px);font-weight:750;letter-spacing:-.25px;white-space:nowrap}
+.result .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 6px}
+.result .stats b{font-size:12px;overflow-wrap:anywhere}
+.result h3{margin:8px 0 3px;font-size:12px}
+.chart-panel{margin-top:7px;border-top:1px solid #e2ebe6}
+.chart-heading{display:flex;align-items:baseline;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.chart-key{display:flex;gap:9px;font-size:10px;color:var(--muted)}
+.chart-key span::before{content:"";display:inline-block;width:10px;height:0;border-top:2px solid var(--teal);margin-right:3px;vertical-align:middle}
+.chart-key .second::before{border-color:#9a6539;border-top-style:dashed}
+.result-chart{display:block;width:100%;height:94px}
+.chart-panel .note{margin:2px 0 4px}
+.result [hidden]{display:none}
+@media(max-width:850px){.result{top:auto;bottom:130px;width:min(390px,calc(100vw - 24px));max-height:45dvh}}
+@media(max-width:580px){.result{right:10px;width:calc(100vw - 20px);max-height:43dvh}.result.collapsed{width:210px}}
 </style>
 <canvas id="scene" aria-label="Illustrative isometric replay of Lavash House and its Jinju neighborhood"></canvas>
 <section class="card top"><h1>Lavash House</h1><div id="dayLabel" class="muted">Loading recorded days…</div><div id="weatherLabel" style="margin-top:8px;font-size:13px"></div></section>
 <section class="card project" id="project"><button class="toggle" aria-expanded="true" onclick="collapse('project',this)">ⓘ About this project <span style="float:right">⌄</span></button><div class="content"><dl>
-<div><dt>Project</dt><dd title="Lavash House · Uzbek chicken lavash">Uzbek chicken lavash</dd></div><div><dt>Decision</dt><dd>Morning chicken preparation</dd></div><div><dt>Goal</dt><dd>Maximum episode profit</dd></div><div><dt>Agent</dt><dd>Store manager</dd></div><div><dt>State</dt><dd title="Carryover, reputation, weekday, rain, vacation, holiday, days remaining">Stock · trust · weather +4</dd></div><div><dt>Action</dt><dd>Prepare 0 / 5 / 10 / 15 kg</dd></div><div><dt>Reward</dt><dd>v1: daily profit ÷ 100,000</dd></div><div><dt>Step · Episode</dt><dd>One day · 90 days</dd></div></dl><small id="playing"></small><p class="note">Synthetic worker personas · Jinju<br>Movement within each day is illustrative.<br>Daily totals come from the simulation.</p></div></section>
-<section class="card result" id="result"><button class="toggle" aria-expanded="true" onclick="collapse('result',this)"><h2 style="display:inline">Evaluation results</h2><span style="float:right">⌄</span></button><div class="content"><label class="muted" for="record">Policy record</label><select id="record"></select><label class="muted" for="episode">Episode start</label><select id="episode"></select><div class="big" id="average"></div><small>Mean episode profit · all evaluation episodes</small><div id="comparison" class="note"></div><div class="stats" id="overall"></div><h2 style="margin-top:18px">This episode · through today</h2><div class="stats" id="today"></div><div class="note">Weather: historical reanalysis used as a perfect forecast. University vacations and customer behavior are assumptions.</div></div></section>
+<div><dt>Project</dt><dd title="Lavash House · Uzbek chicken lavash">Uzbek chicken lavash</dd></div><div><dt>Decision</dt><dd>Morning chicken preparation</dd></div><div><dt>Goal</dt><dd>Maximum episode profit</dd></div><div><dt>Agent</dt><dd>Store manager</dd></div><div><dt>State</dt><dd title="Carryover, reputation, weekday, rain, vacation, holiday, days remaining">Stock · trust · weather +4</dd></div><div><dt>Action</dt><dd>Prepare 0 / 5 / 10 / 15 kg</dd></div><div><dt>Reward</dt><dd id="projectReward"></dd></div><div><dt>Step · Episode</dt><dd>One day · 90 days</dd></div></dl><small id="playing"></small><p class="note">Synthetic worker personas · Jinju<br>GNU-inspired Gajwa neighborhood.<br>Shop locations and traffic are illustrative.<br>Cutaway roof · visible kitchen and seating.<br>Movement within each day is illustrative.<br>Daily totals come from the simulation.<br>Sources: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> (CC BY 4.0) · <a href="https://huggingface.co/datasets/nvidia/Nemotron-Personas-Korea" target="_blank" rel="noreferrer">NVIDIA Nemotron-Personas-Korea</a> (CC BY 4.0).</p></div></section>
+<section class="card result" id="result">
+  <button class="toggle" aria-expanded="true" onclick="collapse('result',this)"><h2 style="display:inline">Evaluation results</h2><span style="float:right">⌄</span></button>
+  <div class="content">
+    <div class="record-selectors">
+      <label class="muted" for="record">Replay record<select id="record"></select></label>
+      <label class="muted" for="compareRecord">Comparison record<select id="compareRecord"></select></label>
+      <label class="muted episode-choice" for="episode">Episode start<select id="episode"></select></label>
+    </div>
+    <p id="recordNotice" class="note" hidden></p>
+    <table class="metric-comparison">
+      <caption>Average across evaluation episodes</caption>
+      <thead><tr><th scope="col">Metric</th><th scope="col" id="replayHeading"></th><th scope="col" id="compareHeading"></th></tr></thead>
+      <tbody id="overall"></tbody>
+    </table>
+    <div id="comparison" class="note"></div>
+    <h3>This episode · through today</h3><div class="stats" id="today"></div>
+    <div class="chart-panel">
+      <div class="chart-heading"><h3>Cumulative profit</h3><span class="chart-key"><span>Replay</span><span class="second">Comparison</span></span></div>
+      <p id="profitNotice" class="note" hidden></p>
+      <canvas class="result-chart" id="profitChart" role="img" aria-label="Cumulative profit by day for the replay and comparison records"></canvas>
+    </div>
+    <div class="chart-panel">
+      <h3>Daily reward · replay</h3><p id="rewardNotice" class="note" hidden>Record daily reward in the simulation to show this chart.</p>
+      <canvas class="result-chart" id="rewardChart" role="img" aria-label="Recorded reward points by day for the replay record"></canvas>
+    </div>
+    <div class="chart-panel" id="learningPanel" hidden>
+      <h3>Learning curve · replay</h3><p id="learningNotice" class="note" hidden>Training curve unavailable for this record.</p>
+      <canvas class="result-chart" id="learningChart" role="img" aria-label="Total episode reward in training for the replay record"></canvas>
+    </div>
+  </div>
+</section>
 <section class="card playback"><div class="controls"><button id="previous" aria-label="Previous day">←</button><button id="play">Play</button><button id="next" aria-label="Next day">→</button><select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="10">10×</option><option value="30">30×</option><option value="60" selected>60×</option></select><span class="muted">10:00–22:00 · one minute per second at 1×</span></div><div class="days" id="days" aria-label="Choose recorded day"></div><div class="legend"><span id="startDate"></span><span>Blue: rain · red: lost orders</span><span id="endDate"></span></div></section>
 <div id="status">Loading simulation records…</div>
 <script>
 // Presentation constants describe the miniature, not additional store rules.
 const VIEW={people:12,head:.13,body:.42,legs:.34,portion:.12};
+// Visual assumptions in miniature coordinates; these are not measured building/car dimensions.
+const DECOR={facade:{y:2.14,base:.15,frame:.07,depth:.1,windows:[{x:-2.55,width:1.15},{x:1.15,width:1.45}],door:{x:-.72,width:1.35,handleX:.36,handleZ:.84,handleSize:.13},step:{x:-.88,y:2.2,width:1.68,depth:.38,height:.08}},side:{x:2.82},car:{length:2.15,width:.85,base:.19,bodyHeight:.32,cabinX:.5,cabinY:.08,cabinLength:1.1,cabinWidth:.69,cabinHeight:.35,roofHeight:.06,wheelX:[.28,1.62],wheelY:[-.06,.73],wheelLength:.32,wheelWidth:.18,wheelHeight:.3,wheelBase:.04,lightDepth:.04,lightWidth:.2,lightHeight:.1,lightY:.12,lightZ:.28}};
+// Assumed visual geometry only: a cutaway fast-food building, not measured premises.
+const FAST_FOOD={
+  frame:'#285c58',glass:'rgba(171,218,221,.16)',nightGlass:'rgba(255,225,162,.18)',
+  shell:[
+    [-2.85,-1.85,0,5.85,4.12,.15,'#d3c4a5'],
+    [-2.7,-1.7,.15,5.5,3.8,.05,'#f0e4cb'],
+    [-2.7,-1.7,.2,5.5,.16,2.35,'#d8d3be'],
+    [-2.7,-1.7,.2,.16,3.8,.35,'#d8d3be'],
+    [2.65,-1.7,.2,.15,3.8,.35,'#d8d3be'],
+    [-2.7,1.95,.15,1.5,.16,.25,'#b69a73'],
+    [1,1.95,.15,1.8,.16,.25,'#b69a73'],
+    [-2.7,-1.7,.2,.16,.16,2.35,'#386c62'],
+    [2.65,-1.7,.2,.15,.16,2.35,'#386c62'],
+    [-2.7,1.95,.2,.16,.16,2.35,'#386c62'],
+    [2.65,1.95,.2,.15,.16,2.35,'#386c62']
+  ],
+  interior:[
+    [.2,-1.4,.21,2.3,2.75,.035,'#c1c7bc'],
+    [.45,-1.1,.25,1.6,.65,.7,'#91a7a3'],
+    [.42,-1.13,.95,1.66,.71,.09,'#dce0d7'],
+    [.65,.25,.2,1.3,.6,.7,'#ae8059'],
+    [.62,.22,.9,1.36,.66,.09,'#e2d4b8'],
+    [.67,.86,.4,1.26,.025,.08,'#34665b'],
+    [1.38,.35,.99,.25,.22,.04,'#324d4d'],
+    [1.38,.45,1.03,.25,.04,.22,'#3d6263'],
+    [-2.4,-1.35,.2,.65,.65,1.6,'#b5c2bb'],
+    [-2.35,-.685,.38,.54,.025,.62,'#dbe1d8'],
+    [-2.35,-.685,1.05,.54,.025,.65,'#dbe1d8'],
+    [-1.57,-1.35,.2,1.6,.62,.65,'#8a9c99'],
+    [-1.57,-1.35,.85,1.6,.62,.06,'#c9d0c9'],
+    [-1.4,-1.22,.92,1.18,.36,.045,'#4e5e58'],
+    [-1.55,-1.4,1.8,1.62,.6,.2,'#b4beb6'],
+    [-.92,-1.55,2,.32,.28,.46,'#a3b3aa'],
+    [-2.15,.05,.2,.12,.12,.48,'#64746a'],
+    [-2.45,-.2,.68,.78,.7,.09,'#b5875b'],
+    [-2.54,.7,.2,.4,.42,.38,'#b97855'],
+    [-2.54,1.03,.58,.4,.09,.43,'#b97855'],
+    [-1.47,-.6,.2,.4,.42,.38,'#b97855'],
+    [-1.47,-.6,.58,.4,.09,.43,'#b97855'],
+    [-1.1,1,.2,.12,.12,.48,'#64746a'],
+    [-1.4,.75,.68,.7,.66,.09,'#b5875b'],
+    [-1.5,1.5,.2,.38,.38,.38,'#b97855'],
+    [-1.5,1.79,.58,.38,.09,.4,'#b97855']
+  ],
+  menu:{x:.25,y:-1.48,z:1.38,width:2.15,depth:.045,height:.67,
+        title:{x:1.3,y:-1.42,z:1.82,text:'CHICKEN LAVASH'},
+        price:{x:1.3,y:-1.42,z:1.53,text:'₩8,000'}},
+  roof:[
+    [-2.95,-1.95,2.55,6.05,.6,.16,'#9a6551'],
+    [2.65,-1.95,2.55,.45,4.7,.16,'#9a6551'],
+    [-2.95,-1.95,2.55,.4,4.7,.16,'#9a6551'],
+    [-2.95,2.1,2.4,6.05,.65,.12,'#b67551'],
+    [-2.95,2.7,1.94,6.05,.1,.58,'#285c58'],
+    [-2.95,2.7,1.91,6.05,.11,.045,'#d3b274'],
+    [-2.95,-1.95,2.72,6.05,.08,.055,'#d7b58d']
+  ],
+  roofLines:{x:-2.8,end:3,spacing:.28,y:-1.9,z:2.715,width:.045,depth:.5,height:.025},
+  sign:{x:.05,y:2.82,z:2.24,text:'LAVASH HOUSE',size:.32,minSize:12},
+  subtitle:{x:.05,y:2.83,z:1.96,text:'UZBEK FAST FOOD',size:.17,minSize:8},
+  window:{height:2.13,sill:.4},sideWindow:{y:-.65,width:2.5,base:.55,height:1.55},
+  doorBar:{offset:.12,width:.025},
+  menuType:{titleSize:.17,titleMin:8,priceSize:.13,priceMin:7}
+};
+// Visual assumptions: GNU-inspired scenery, fictional shop locations and decorative traffic.
+// Reference: https://www.gnu.ac.kr/main/cm/campusmap/selectCampusmap.do?campusId=gajwa
+const NEIGHBORHOOD={
+  campus:[
+    [-2.5,-7.25,-.02,7.4,4.05,.15,'#b2c4a7'],
+    [-1.9,-6.8,.14,6.2,3.2,.025,'#86a58b'],
+    [.1,-6.4,.17,1.05,3.1,.025,'#ded9c5'],
+    [-1.9,-5.2,.17,6.2,.65,.025,'#ded9c5'],
+    [-1.75,-6.85,.2,3.25,1.4,1.85,'#cfba98'],
+    [-1.9,-6.95,2.05,3.55,1.65,.13,'#5f7771'],
+    [-1.45,-5.43,.75,2.65,.04,.65,'#7c9eaa'],
+    [-1.2,-5.4,.72,.07,.07,.72,'#e8ddc4'],
+    [-.35,-5.4,.72,.07,.07,.72,'#e8ddc4'],
+    [.5,-5.4,.72,.07,.07,.72,'#e8ddc4'],
+    [2.2,-6.7,.18,2.05,2.3,1.9,'#c2b6a3'],
+    [2.1,-6.8,2.08,2.25,2.5,.12,'#667c79'],
+    [2.4,-4.38,.6,1.5,.04,.82,'#92aeb1'],
+    [-.35,-3.45,.15,.3,.3,1.2,'#b9ac91'],
+    [2.8,-3.45,.15,.3,.3,1.2,'#b9ac91'],
+    [-.45,-3.5,1.35,3.65,.4,.26,'#336c68']
+  ],
+  shops:[
+    {name:'Gajwa Study Café',parts:[[-8.6,-2.4,.05,2.3,2.05,1.75,'#c5ae91'],[-8.75,-2.55,1.8,2.6,2.35,.15,'#6f8a7b'],[-8.45,-.33,.3,1.98,.04,1.15,'#a8cbd0'],[-8.6,-.45,1.48,2.3,.45,.16,'#b07957']],label:[-7.45,-.13,1.95]},
+    {name:'Campus Books',parts:[[-5.85,-3.35,.05,2.4,1.45,1.65,'#bcae96'],[-6,-3.5,1.7,2.7,1.75,.13,'#876e64'],[-5.6,-1.87,.38,1.85,.04,.85,'#91b1b6'],[-5.65,-1.8,.43,.16,.05,.6,'#bf8e6b'],[-5.3,-1.8,.43,.16,.05,.6,'#d1bc8a'],[-4.95,-1.8,.43,.16,.05,.6,'#5c8681']],label:[-4.65,-1.68,1.96]},
+    {name:'Neighborhood Mart',parts:[[6.35,-.7,.05,2.8,2.3,1.55,'#d2c8aa'],[6.2,-.85,1.6,3.1,2.6,.12,'#628c80'],[6.35,1.6,.23,2.8,.04,1.08,'#a5cbd0'],[6.35,1.62,1.25,2.8,.15,.18,'#598d7c'],[6.35,1.62,1.43,2.8,.15,.1,'#c9b35e']],label:[7.75,1.84,1.93]}
+  ],
+  apartments:[[-8.35,-6.05,.05,2.6,2.45,2.4,'#adb8aa'],[-8.5,-6.2,2.45,2.9,2.75,.13,'#6f8580']],
+  apartmentWindows:{x:-8.05,y:-3.58,z:.48,columns:3,rows:2,spacingX:.74,spacingZ:.85,width:.4,depth:.035,height:.5},
+  park:[[5.35,-6.5,.02,4.1,4.65,.13,'#89aa8a'],[5.65,-3.1,.16,3.5,.45,.035,'#d6d2b9'],[7.05,-6.1,.16,.45,4,.035,'#d6d2b9'],[5.9,-4.05,.18,1.15,.24,.2,'#ab855f'],[5.9,-4.05,.38,1.15,.08,.3,'#ab855f'],[8,-5,.18,.24,1.15,.2,'#ab855f']],
+  trees:[[-1.4,-3.7],[3.85,-3.7],[5.9,-5.55],[8.65,-5.65],[8.55,-2.45]],
+  tree:{trunk:.12,height:1.1,crown:.7,crownHeight:.6},
+  busStop:[[7.3,2.35,0,2.05,.55,.12,'#bbbca9'],[7.35,2.4,.12,.08,.08,1.15,'#506e6e'],[9.2,2.4,.12,.08,.08,1.15,'#506e6e'],[7.25,2.3,1.27,2.15,.7,.1,'#537f79'],[7.6,2.5,.12,1.2,.2,.34,'#a3835f']],
+  labels:[{at:[-.1,-6,2.45],text:'GNU Central Library'},{at:[3.2,-4.5,2.5],text:'Student Union'},{at:[1.3,-3.05,1.76],text:'GNU · Gajwa Campus'},{at:[7.4,-2.1,.7],text:'Pocket Park'},{at:[8.3,2.75,1.63],text:'Campus Bus Stop'},{at:[-7.05,-3.5,2.85],text:'Student Apartments'}],
+  traffic:{start:-13,end:13,speed:.72,initialClock:0,vehicles:[{offset:2,y:5.05,direction:1,color:'#b97862'},{offset:15,y:5.05,direction:1,color:'#d4c8a5'},{offset:6,y:3.27,direction:-1,color:'#527b83'},{offset:20,y:3.27,direction:-1,color:'#4c8397',kind:'bus'}]},
+  bus:{length:3.5,width:.85,base:.2,height:.9,wheelX:[.35,2.7],wheelY:[-.05,.73],windowX:[.35,.97,1.59,2.21],windowZ:.7,windowLength:.49,windowHeight:.3,doorX:2.85,doorWidth:.4,roofHeight:.07,labelX:1.7,labelY:.92,labelZ:.7,labelFont:8,text:'CAMPUS'}
+};
+// Visual route assumptions: keep customers on the store-side pavement and entrance.
+const PEDESTRIANS={sidewalkY:2.74,leftX:-8,rightX:8,serviceY:1.25,cyclesPerDay:1,
+  sidewalkZ:.1,stepZ:.08,floorZ:.2,
+  doorX:DECOR.facade.door.x+DECOR.facade.door.width/2,doorY:DECOR.facade.y};
 const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
-let data,personas,ri=0,ei=0,di=0,minute=0,playing=false,last=0,w=0,h=0,scale=1,origin={x:0,y:0};
+let data,personas,ri=0,ei=0,di=0,minute=0,playing=false,last=0,trafficClock=NEIGHBORHOOD.traffic.initialClock,w=0,h=0,scale=1,origin={x:0,y:0};
 const money=n=>'₩'+Math.round(n).toLocaleString('en-US'),num=n=>Number(n).toFixed(1);
-function collapse(id,button){$(id).classList.toggle('collapsed');button.setAttribute('aria-expanded',!$(id).classList.contains('collapsed'))}
+function collapse(id, button) {
+  const collapsed = $(id).classList.toggle('collapsed');
+  button.setAttribute('aria-expanded', !collapsed);
+  if (id === 'result' && !collapsed && data) renderCharts();
+}
 function episode(){return data.records[ri].episodes[ei]}function day(){return episode().days[di]}
-function average(record,key){return record.episodes.reduce((sum,e)=>sum+e.metrics[key],0)/record.episodes.length}
-function setRecord(){ri=Number($('record').value);ei=0;$('episode').replaceChildren(...data.records[ri].episodes.map((e,i)=>new Option(e.start,i)));setEpisode()}
-function setEpisode(){ei=Number($('episode').value);di=0;minute=0;$('days').replaceChildren(...episode().days.map((d,i)=>{let b=document.createElement('button');b.title=d.date+' · '+d.orders_sold+' served';b.setAttribute('aria-label',b.title);b.style.background=d.lost_orders?'#c96c59':d.rain?'#7396b4':'#86b5a4';b.onclick=()=>jump(i);return b}));$('startDate').textContent=episode().days[0].date;$('endDate').textContent=episode().days.at(-1).date;update()}
-function jump(index){di=Math.max(0,Math.min(episode().days.length-1,index));minute=0;update()}
-function stat(value,label){return '<div><b>'+value+'</b><span>'+label+'</span></div>'}
-function update(){const d=day(),record=data.records[ri],days=episode().days.slice(0,di+1),sum=key=>days.reduce((s,x)=>s+x[key],0);$('dayLabel').textContent=new Date(d.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' · Day '+(di+1);$('playing').textContent='Playing: '+record.name.replaceAll('_',' ');$('average').textContent=money(average(record,'profit'));$('overall').innerHTML=stat(num(average(record,'daily_served')),'Served / day')+stat(num(average(record,'waste_kg'))+' kg','Waste / episode')+stat(num(average(record,'lost_orders')),'Lost / episode')+stat(num(average(record,'final_reputation')),'Final reputation');$('today').innerHTML=stat(money(sum('profit')),'Cumulative profit')+stat(num(sum('reward')),'Cumulative reward')+stat(sum('orders_sold'),'Orders served')+stat(sum('lost_orders'),'Lost orders');let reference=data.records.find(r=>r.name==='stock_aware');if(reference){let delta=average(record,'profit')-average(reference,'profit');$('comparison').className='note '+(delta>=0?'positive':'negative');$('comparison').textContent=(delta>=0?'+':'−')+money(Math.abs(delta))+' vs stock-aware rule'}else $('comparison').textContent='Stock-aware reference unavailable';[...$('days').children].forEach((b,i)=>b.classList.toggle('active',i===di))}
+const RESULT_METRICS = [
+  ['profit', 'Mean episode profit', money],
+  ['waste_kg', 'Waste / episode (kg)', n => n.toFixed(2)],
+  ['lost_orders', 'Lost orders / episode', n => n.toFixed(2)],
+  ['final_reputation', 'Final reputation', num],
+  ['daily_potential', 'Potential customers / day', n => n.toFixed(2)],
+  ['daily_served', 'Served customers / day', n => n.toFixed(2)],
+];
+const CHART_COLORS = { replay: '#176766', comparison: '#9a6539' };
+const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
+const POLICY_LABELS = {
+  do_nothing: 'Do nothing', maximum: 'Maximum prep', random: 'Random', stock_aware: 'Stock-aware rule',
+};
+let learningCurves = {};
+
+function recordLabel(record) {
+  return record.label || POLICY_LABELS[record.name] || record.name.replace(/^ppo_/, 'PPO ').replaceAll('_', ' ');
+}
+function average(record, key) {
+  const values = record.episodes.map(e => e.metrics?.[key]);
+  return values.length && values.every(Number.isFinite)
+    ? values.reduce((sum, value) => sum + value, 0) / values.length
+    : null;
+}
+function comparisonRecord() {
+  return data.records[Number($('compareRecord').value)];
+}
+function setRecord() {
+  ri = Number($('record').value);
+  $('episode').replaceChildren(...data.records[ri].episodes.map((e, i) => new Option(e.start, i)));
+  setEpisode();
+}
+function setEpisode() {
+  ei = Number($('episode').value);
+  di = 0;
+  minute = 0;
+  trafficClock = NEIGHBORHOOD.traffic.initialClock;
+  $('days').replaceChildren(...episode().days.map((d, i) => {
+    const button = document.createElement('button');
+    button.title = d.date + ' · ' + d.orders_sold + ' served';
+    button.setAttribute('aria-label', button.title);
+    button.style.background = d.lost_orders ? '#c96c59' : d.rain ? '#7396b4' : '#86b5a4';
+    button.onclick = () => jump(i);
+    return button;
+  }));
+  $('startDate').textContent = episode().days[0].date;
+  $('endDate').textContent = episode().days.at(-1).date;
+  update();
+}
+function jump(index) {
+  if (!data) return;
+  di = Math.max(0, Math.min(episode().days.length - 1, index));
+  minute = 0;
+  trafficClock = NEIGHBORHOOD.traffic.initialClock;
+  update();
+}
+function stat(value, label) {
+  return '<div><b>' + value + '</b><span>' + label + '</span></div>';
+}
+function renderMetrics(record, compare) {
+  $('replayHeading').textContent = recordLabel(record);
+  $('compareHeading').textContent = recordLabel(compare);
+  $('overall').replaceChildren(...RESULT_METRICS.map(([key, label, format]) => {
+    const row = document.createElement('tr');
+    if (key === 'profit') row.className = 'profit-row';
+    const heading = document.createElement('th');
+    heading.scope = 'row';
+    heading.textContent = label;
+    row.append(heading);
+    for (const item of [record, compare]) {
+      const cell = row.insertCell();
+      const value = average(item, key);
+      cell.textContent = Number.isFinite(value) ? format(value) : '—';
+    }
+    return row;
+  }));
+  const reference = data.records.find(r => r.name === 'stock_aware');
+  const referenceProfit = reference && average(reference, 'profit');
+  const selectedProfit = average(record, 'profit');
+  const referenceLine = $('comparison');
+  referenceLine.hidden = !Number.isFinite(referenceProfit) || !Number.isFinite(selectedProfit);
+  if (!referenceLine.hidden) {
+    const delta = selectedProfit - referenceProfit;
+    referenceLine.className = 'note ' + (delta >= 0 ? 'positive' : 'negative');
+    referenceLine.textContent = 'Stock-aware ' + money(referenceProfit) + ' · '
+      + (delta >= 0 ? '+' : '−') + money(Math.abs(delta)) + ' for replay';
+  }
+}
+function cumulativeProfit(days) {
+  let total = 0;
+  return new Map(days.map(d => {
+    total = Number.isFinite(d.profit) ? total + d.profit : NaN;
+    return [d.date, total];
+  }));
+}
+function plotChart(chart, xValues, series, options) {
+  const width = chart.clientWidth;
+  const height = chart.clientHeight;
+  if (!width || !height) return;
+  const ratio = devicePixelRatio || 1;
+  chart.width = Math.round(width * ratio);
+  chart.height = Math.round(height * ratio);
+  const pen = chart.getContext('2d');
+  pen.scale(ratio, ratio);
+  pen.font = '10px system-ui';
+  const left = 43, right = width - 10, top = 9, bottom = height - 19;
+  const observations = series.flatMap(line => line.values.filter(Number.isFinite));
+  if (!observations.length) return;
+  let low = Math.min(...observations);
+  let high = Math.max(...observations);
+  if (options.zero) {
+    low = Math.min(0, low);
+    high = Math.max(0, high);
+  }
+  const padding = (high - low) * .06 || .5;
+  if (!options.zero || low === high) low -= padding;
+  high += padding;
+  const xStart = xValues[0], xSpan = xValues.at(-1) - xStart || 1;
+  const x = value => left + (right - left) * (value - xStart) / xSpan;
+  const y = value => bottom - (bottom - top) * (value - low) / (high - low);
+  const stroke = (x1, y1, x2, y2) => {
+    pen.beginPath();
+    pen.moveTo(x1, y1);
+    pen.lineTo(x2, y2);
+    pen.stroke();
+  };
+  pen.textAlign = 'right';
+  pen.textBaseline = 'middle';
+  pen.fillStyle = '#526e6c';
+  const ticks = [low, (low + high) / 2, high];
+  for (const value of ticks) {
+    pen.strokeStyle = '#dce8e3';
+    stroke(left, y(value), right, y(value));
+    pen.fillText(options.yLabel(value), left - 5, y(value));
+  }
+  if (low < 0 && high > 0) {
+    pen.strokeStyle = '#a7bdb5';
+    stroke(left, y(0), right, y(0));
+  }
+  const indices = [...new Set([0, Math.floor((xValues.length - 1) / 2), xValues.length - 1])];
+  for (const index of indices) {
+    pen.textAlign = index === 0 ? 'left' : index === xValues.length - 1 ? 'right' : 'center';
+    pen.fillText(options.xLabel(xValues[index]), x(xValues[index]), height - 7);
+  }
+  if (options.selected !== undefined) {
+    pen.strokeStyle = '#8ca9a3';
+    pen.setLineDash([2, 3]);
+    stroke(x(options.selected), top, x(options.selected), bottom);
+  }
+  for (const line of series) {
+    pen.strokeStyle = line.color;
+    pen.lineWidth = 1.8;
+    pen.setLineDash(line.dashed ? [5, 3] : []);
+    pen.beginPath();
+    let connected = false;
+    line.values.forEach((value, index) => {
+      if (!Number.isFinite(value)) {
+        connected = false;
+        return;
+      }
+      const px = x(xValues[index]), py = y(value);
+      if (connected) pen.lineTo(px, py);
+      else {
+        pen.moveTo(px - .6, py);
+        pen.lineTo(px + .6, py);
+      }
+      connected = true;
+    });
+    pen.stroke();
+  }
+}
+function renderCharts() {
+  const record = data.records[ri];
+  const days = episode().days;
+  const matched = comparisonRecord().episodes.find(e => e.start === episode().start);
+  const comparisonTotals = cumulativeProfit(matched?.days || []);
+  const replayTotals = cumulativeProfit(days);
+  const indices = days.map((_, index) => index + 1);
+  const onDays = { xLabel: d => 'Day ' + d, selected: di + 1 };
+  const comparisonValues = days.map(d => comparisonTotals.get(d.date));
+  const missingComparison = !comparisonValues.some(Number.isFinite);
+  $('profitNotice').hidden = !missingComparison;
+  $('profitNotice').textContent = matched ? 'Comparison profit was not recorded for these dates.'
+    : 'The comparison record has no episode starting on this date.';
+  plotChart($('profitChart'), indices, [
+    { values: [...replayTotals.values()], color: CHART_COLORS.replay },
+    { values: comparisonValues, color: CHART_COLORS.comparison, dashed: true },
+  ], { ...onDays, zero: true, yLabel: n => '₩' + compact.format(n) });
+
+  const rewards = days.map(d => d.reward);
+  const hasRewards = rewards.some(Number.isFinite);
+  $('rewardNotice').hidden = hasRewards;
+  $('rewardChart').hidden = !hasRewards;
+  if (hasRewards) {
+    plotChart($('rewardChart'), indices, [{ values: rewards, color: CHART_COLORS.replay }],
+      { ...onDays, zero: true, yLabel: n => compact.format(n) });
+  }
+  $('learningPanel').hidden = !/^ppo_v\d+$/.test(record.name);
+  if (!$('learningPanel').hidden) {
+    const curve = learningCurves[record.name];
+    const hasCurve = Boolean(curve?.length);
+    $('learningNotice').hidden = hasCurve;
+    $('learningChart').hidden = !hasCurve;
+    if (hasCurve) {
+      plotChart($('learningChart'), curve.map(row => row[0]),
+        [{ values: curve.map(row => row[1]), color: CHART_COLORS.replay }],
+        { xLabel: n => compact.format(n) + ' steps', yLabel: n => compact.format(n) });
+    }
+  }
+}
+function update() {
+  const d = day();
+  const record = data.records[ri];
+  const days = episode().days.slice(0, di + 1);
+  const sum = key => days.every(x => Number.isFinite(x[key])) ? days.reduce((s, x) => s + x[key], 0) : null;
+  const formatSum = (key, format) => Number.isFinite(sum(key)) ? format(sum(key)) : '—';
+  $('dayLabel').textContent = new Date(d.date + 'T12:00:00').toLocaleDateString(
+    'en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) + ' · Day ' + (di + 1);
+  $('playing').textContent = 'Playing: ' + recordLabel(record);
+  $('projectReward').textContent = record.reward_label ||
+    (record.name === 'ppo_v1' || POLICY_LABELS[record.name] ? 'Profit ÷ 100,000' : 'See recorded reward');
+  $('projectReward').title = $('projectReward').textContent;
+  $('today').innerHTML = stat(formatSum('profit', money), 'Cumulative profit')
+    + stat(formatSum('reward', num), 'Cumulative reward')
+    + stat(formatSum('orders_sold', String), 'Orders served')
+    + stat(formatSum('lost_orders', String), 'Lost orders');
+  renderMetrics(record, comparisonRecord());
+  renderCharts();
+  [...$('days').children].forEach((b, i) => b.classList.toggle('active', i === di));
+}
 function iso(x,y,z=0){return{x:origin.x+(x-y)*scale,y:origin.y+(x+y)*scale*.48-z*scale}}
 function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>{if(i)ctx.lineTo(p.x,p.y);else ctx.moveTo(p.x,p.y)});ctx.closePath();ctx.fill()}
 function shade(hex,f){return '#'+hex.slice(1).match(/../g).map(v=>Math.min(255,Math.max(0,Math.round(parseInt(v,16)*f))).toString(16).padStart(2,'0')).join('')}
 function box(x,y,z,a,b,c,color){poly([iso(x,y,z+c),iso(x+a,y,z+c),iso(x+a,y+b,z+c),iso(x,y+b,z+c)],color);poly([iso(x+a,y,z),iso(x+a,y+b,z),iso(x+a,y+b,z+c),iso(x+a,y,z+c)],shade(color,.83));poly([iso(x,y+b,z),iso(x+a,y+b,z),iso(x+a,y+b,z+c),iso(x,y+b,z+c)],shade(color,.7))}
 function label(x,y,z,text,color='#244d47'){let p=iso(x,y,z);ctx.font='600 10px system-ui';let m=ctx.measureText(text).width;ctx.fillStyle='#ffffffed';ctx.fillRect(p.x-m/2-5,p.y-12,m+10,17);ctx.fillStyle=color;ctx.textAlign='center';ctx.fillText(text,p.x,p.y)}
-function person(x,y,profile,result,rain){const office=/사무|비서|전문가|영업/.test(profile.occupation);let palette=office?['#466f76','#8c7794','#4c647c']:['#997654','#638b72','#ad7c67'],color=palette[Number.parseInt(profile.uuid.slice(0,2),16)%palette.length];box(x,y,0,.1,.12,VIEW.legs,'#374c4f');box(x+.15,y,0,.1,.12,VIEW.legs,'#374c4f');box(x-.02,y-.02,VIEW.legs,.31,.19,VIEW.body,color);box(x+.055,y-.01,VIEW.legs+VIEW.body,.15,.15,VIEW.head,'#d4ae91');box(x+.045,y-.015,VIEW.legs+VIEW.body+VIEW.head,.17,.15,profile.sex==='여자'?.08:.04,'#38392f');if(office)box(x+.29,y,.3,.14,.14,.23,'#866a51');if(rain)box(x-.12,y-.13,1.07,.55,.5,.05,'#e0bd68');if(result){let p=iso(x,y,1.4);ctx.fillStyle=result==='served'?'#267b5e':'#bb5144';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText(result==='served'?'✓':'×',p.x,p.y);return p}}
+function storeInterior(night){
+  for(const part of [...FAST_FOOD.shell,...FAST_FOOD.interior])box(...part);
+  const m=FAST_FOOD.menu;box(m.x,m.y,m.z,m.width,m.depth,m.height,FAST_FOOD.frame);
+  ctx.textAlign='center';ctx.fillStyle=night>.5?'#fff1c5':'#fff9e5';
+  ctx.font='bold '+Math.max(FAST_FOOD.menuType.titleMin,scale*FAST_FOOD.menuType.titleSize)+'px system-ui';
+  let p=iso(m.title.x,m.title.y,m.title.z);ctx.fillText(m.title.text,p.x,p.y);
+  ctx.font=Math.max(FAST_FOOD.menuType.priceMin,scale*FAST_FOOD.menuType.priceSize)+'px system-ui';
+  p=iso(m.price.x,m.price.y,m.price.z);ctx.fillText(m.price.text,p.x,p.y);
+}
+function storefront(night){
+  const f=DECOR.facade,frame=FAST_FOOD.frame,glass=night>.5?FAST_FOOD.nightGlass:FAST_FOOD.glass;
+  for(const opening of [...f.windows,{...f.door,door:true}]){
+    const bottom=opening.door?f.base:FAST_FOOD.window.sill,top=f.base+FAST_FOOD.window.height;
+    poly([iso(opening.x,f.y,bottom),iso(opening.x+opening.width,f.y,bottom),iso(opening.x+opening.width,f.y,top),iso(opening.x,f.y,top)],glass);
+    box(opening.x,f.y,bottom,f.frame,f.depth,top-bottom,frame);
+    box(opening.x+opening.width-f.frame,f.y,bottom,f.frame,f.depth,top-bottom,frame);
+    box(opening.x,f.y,top,opening.width,f.depth,f.frame,frame);
+    box(opening.x,f.y,bottom,opening.width,f.depth,f.frame,frame);
+    if(!opening.door)box(opening.x+opening.width/2,f.y,bottom,f.frame,f.depth,top-bottom,frame);
+  }
+  const door=f.door,bar=FAST_FOOD.doorBar;
+  box(door.handleX,f.y+f.depth,door.handleZ,bar.width,f.frame,door.handleSize+bar.offset,'#e2c98c');
+  const step=f.step;box(step.x,step.y,0,step.width,step.depth,step.height,'#d6c9ad');
+  const s={...DECOR.side,...FAST_FOOD.sideWindow};
+  poly([iso(s.x,s.y,s.base),iso(s.x,s.y+s.width,s.base),iso(s.x,s.y+s.width,s.base+s.height),iso(s.x,s.y,s.base+s.height)],glass);
+  box(s.x,s.y,s.base,f.depth,f.frame,s.height,frame);
+  box(s.x,s.y+s.width,s.base,f.depth,f.frame,s.height,frame);
+  box(s.x,s.y,s.base+s.height,f.depth,s.width,f.frame,frame);
+  box(s.x,s.y,s.base,f.depth,s.width,f.frame,frame);
+  box(s.x,s.y+s.width/2,s.base,f.depth,f.frame,s.height,frame);
+}
+function storeRoof(){
+  for(const part of FAST_FOOD.roof)box(...part);
+  const r=FAST_FOOD.roofLines;
+  for(let x=r.x;x<r.end;x+=r.spacing)box(x,r.y,r.z,r.width,r.depth,r.height,'#bd8b67');
+  for(const sign of [FAST_FOOD.sign,FAST_FOOD.subtitle]){
+    const p=iso(sign.x,sign.y,sign.z);ctx.textAlign='center';ctx.fillStyle='#fff1cd';
+    ctx.font='bold '+Math.max(sign.minSize,scale*sign.size)+'px system-ui';ctx.fillText(sign.text,p.x,p.y);
+  }
+}
+function neighborhood(night){
+  const n=NEIGHBORHOOD;
+  for(const part of [...n.campus,...n.apartments,...n.park])box(...part);
+  const a=n.apartmentWindows;
+  for(let column=0;column<a.columns;column++)for(let row=0;row<a.rows;row++)box(a.x+column*a.spacingX,a.y,a.z+row*a.spacingZ,a.width,a.depth,a.height,night>.5?'#ead8a2':'#d5e4df');
+  for(const shop of n.shops){for(const part of shop.parts)box(...part);label(...shop.label,shop.name)}
+  for(const [x,y] of n.trees){const t=n.tree;box(x,y,0,t.trunk,t.trunk,t.height,'#857057');box(x-t.crown/2,y-t.crown/2,t.height,t.crown,t.crown,t.crownHeight,'#73957a')}
+  for(const part of n.busStop)box(...part);
+  for(const item of n.labels)label(...item.at,item.text);
+}
+function car(vehicle){
+  const c=DECOR.car,{x,y,color}=vehicle;
+  const part=(dx,dy,z,length,width,height,paint)=>box(vehicle.direction<0?x+c.length-dx-length:x+dx,y+dy,z,length,width,height,paint);
+  for(const dx of c.wheelX)for(const dy of c.wheelY)part(dx,dy,c.wheelBase,c.wheelLength,c.wheelWidth,c.wheelHeight,'#354449');
+  part(0,0,c.base,c.length,c.width,c.bodyHeight,color);
+  part(c.cabinX,c.cabinY,c.base+c.bodyHeight,c.cabinLength,c.cabinWidth,c.cabinHeight,'#88aab3');
+  part(c.cabinX,c.cabinY,c.base+c.bodyHeight+c.cabinHeight,c.cabinLength,c.cabinWidth,c.roofHeight,color);
+  part(c.length,c.lightY,c.lightZ,c.lightDepth,c.lightWidth,c.lightHeight,'#fff0ba');
+  part(c.length,c.width-c.lightY-c.lightWidth,c.lightZ,c.lightDepth,c.lightWidth,c.lightHeight,'#fff0ba');
+  part(-c.lightDepth,c.lightY,c.lightZ,c.lightDepth,c.lightWidth,c.lightHeight,'#bb6155');
+}
+function campusBus(vehicle){
+  const b=NEIGHBORHOOD.bus,c=DECOR.car,{x,y,color}=vehicle;
+  const part=(dx,dy,z,length,width,height,paint)=>box(vehicle.direction<0?x+b.length-dx-length:x+dx,y+dy,z,length,width,height,paint);
+  for(const dx of b.wheelX)for(const dy of b.wheelY)part(dx,dy,c.wheelBase,c.wheelLength,c.wheelWidth,c.wheelHeight,'#354449');
+  part(0,0,b.base,b.length,b.width,b.height,color);
+  for(const dx of b.windowX)part(dx,b.width,b.windowZ,b.windowLength,c.lightDepth,b.windowHeight,'#bfd6d5');
+  part(b.doorX,b.width,b.base,b.doorWidth,c.lightDepth,b.height,'#a7c4c5');
+  part(0,0,b.base+b.height,b.length,b.width,b.roofHeight,'#d7ddd2');
+  const p=iso(x+b.labelX,y+b.labelY,b.labelZ);ctx.font='bold '+b.labelFont+'px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff4d4';ctx.fillText(b.text,p.x,p.y);
+}
+function streetTraffic(){
+  const t=NEIGHBORHOOD.traffic,span=t.end-t.start;
+  const vehicles=t.vehicles.map(v=>({...v,x:t.start+((v.offset+trafficClock*t.speed*v.direction)%span+span)%span}));
+  for(const vehicle of vehicles.sort((a,b)=>(a.x+a.y)-(b.x+b.y)))vehicle.kind==='bus'?campusBus(vehicle):car(vehicle);
+}
+function person(x,y,profile,result,rain,groundZ=0){const part=(px,py,pz,...rest)=>box(px,py,pz+groundZ,...rest);const office=/사무|비서|전문가|영업/.test(profile.occupation);let palette=office?['#466f76','#8c7794','#4c647c']:['#997654','#638b72','#ad7c67'],color=palette[Number.parseInt(profile.uuid.slice(0,2),16)%palette.length];part(x,y,0,.1,.12,VIEW.legs,'#374c4f');part(x+.15,y,0,.1,.12,VIEW.legs,'#374c4f');part(x-.02,y-.02,VIEW.legs,.31,.19,VIEW.body,color);part(x+.055,y-.01,VIEW.legs+VIEW.body,.15,.15,VIEW.head,'#d4ae91');part(x+.045,y-.015,VIEW.legs+VIEW.body+VIEW.head,.17,.15,profile.sex==='여자'?.08:.04,'#38392f');if(office)part(x+.29,y,.3,.14,.14,.23,'#866a51');if(rain)part(x-.12,y-.13,1.07,.55,.5,.05,'#e0bd68');if(result){let p=iso(x,y,1.4+groundZ);ctx.fillStyle=result==='served'?'#267b5e':'#bb5144';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText(result==='served'?'✓':'×',p.x,p.y);return p}}
+function pedestrianPosition(phase,fromLeft){
+  const p=PEDESTRIANS;
+  const points=[[fromLeft?p.leftX:p.rightX,p.sidewalkY],[p.doorX,p.sidewalkY],
+    [p.doorX,p.doorY],[p.doorX,p.serviceY],[p.doorX,p.doorY],
+    [p.doorX,p.sidewalkY],[fromLeft?p.rightX:p.leftX,p.sidewalkY]];
+  const lengths=points.slice(1).map((point,i)=>Math.hypot(point[0]-points[i][0],point[1]-points[i][1]));
+  let remaining=phase*lengths.reduce((sum,length)=>sum+length,0);
+  for(let i=0;i<lengths.length;i++){
+    if(remaining<=lengths[i]){
+      const t=remaining/lengths[i],x=lerp(points[i][0],points[i+1][0],t),y=lerp(points[i][1],points[i+1][1],t);
+      const groundZ=y<=p.doorY?p.floorZ:y<DECOR.facade.step.y+DECOR.facade.step.depth?p.stepZ:p.sidewalkZ;
+      return {x,y,groundZ};
+    }
+    remaining-=lengths[i];
+  }
+  const end=points.at(-1);return {x:end[0],y:end[1],groundZ:p.sidewalkZ};
+}
 function lerp(a,b,t){return a+(b-a)*t}function mix(a,b,t){return '#'+a.slice(1).match(/../g).map((v,i)=>Math.round(lerp(parseInt(v,16),parseInt(b.slice(1).match(/../g)[i],16),t)).toString(16).padStart(2,'0')).join('')}
-function draw(timestamp){let delta=last?Math.min((timestamp-last)/1000,.2):0;last=timestamp;if(!data){requestAnimationFrame(draw);return}if(playing){minute+=delta*Number($('speed').value);if(minute>=720){if(di<episode().days.length-1){di++;minute=0;update()}else{minute=720;playing=false;$('play').textContent='Play'}}}let d=day(),progress=minute/720,hour=data.open_hour+Math.floor(minute)/60,night=Math.max(0,Math.min(1,(hour-17)/4));let sky=hour<13?mix('#f5d8bb','#c8e1ea',(hour-10)/3):mix('#c8e1ea','#172c48',night);if(d.rain)sky=mix(sky,'#70838b',.5);ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);let orbX=w*.56+(hour-14)*w*.023,orbY=h*.13+Math.abs(hour-14)*h*.012;ctx.fillStyle=night>.65?'#f2e9c9':'#fff0c3';ctx.beginPath();ctx.arc(orbX,orbY,night>.65?12:21,0,Math.PI*2);ctx.fill();if(night>.6){ctx.fillStyle='#e4e5cf';for(let i=0;i<24;i++)ctx.fillRect((i*137+53)%w,(i*47+23)%(h*.28),1.5,1.5)}
+function draw(timestamp){let delta=last?Math.min((timestamp-last)/1000,.2):0;last=timestamp;if(!data){requestAnimationFrame(draw);return}if(playing){trafficClock+=delta*Math.sqrt(Number($('speed').value));minute+=delta*Number($('speed').value);if(minute>=720){if(di<episode().days.length-1){di++;minute=0;update()}else{minute=720;playing=false;$('play').textContent='Play'}}}let d=day(),progress=minute/720,hour=data.open_hour+Math.floor(minute)/60,night=Math.max(0,Math.min(1,(hour-17)/4));let sky=hour<13?mix('#f5d8bb','#c8e1ea',(hour-10)/3):mix('#c8e1ea','#172c48',night);if(d.rain)sky=mix(sky,'#70838b',.5);ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);let orbX=w*.56+(hour-14)*w*.023,orbY=h*.13+Math.abs(hour-14)*h*.012;ctx.fillStyle=night>.65?'#f2e9c9':'#fff0c3';ctx.beginPath();ctx.arc(orbX,orbY,night>.65?12:21,0,Math.PI*2);ctx.fill();if(night>.6){ctx.fillStyle='#e4e5cf';for(let i=0;i<24;i++)ctx.fillRect((i*137+53)%w,(i*47+23)%(h*.28),1.5,1.5)}
 scale=Math.min(w/27,h/19);origin={x:w*.52,y:h*.55};if(w<850)origin={x:w*.51,y:h*.58};if(w<580){scale=Math.min(w/19,h/18);origin={x:w*.43,y:h*.53}}
 box(-10,-8,-.4,21,16,.3,'#9db39e');box(-10,3,-.08,21,3,.08,'#637777');box(-10,2.5,-.02,21,.5,.12,'#d3cdb9');for(let i=0;i<7;i++)box(-5+i*.38,3.1,.01,.2,2.5,.015,'#e1e2d5');for(let i=-9;i<11;i+=3)box(i,4.45,.01,1,.06,.01,'#d3cdb9');
-for(let i=0;i<3;i++){box(-8+i*4,-6,0,2.8,2.4,2.7+i*.25,['#b9bcb0','#9cac9f','#b2b9bb'][i]);for(let j=0;j<3;j++)for(let k=0;k<2;k++)box(-7.6+i*4+j*.7,-3.59,.5+k,.35,.03,.48,night>.5?'#eed7a0':'#e2ece5');label(-6.8+i*4,-4.7,3.8,['Apartments','Office','University'][i])}
-box(-2.7,-1.7,0,5.5,3.8,.15,'#e5d7b9');box(-2.7,-1.7,.15,5.5,.16,1.7,'#a9beb0');box(2.65,-1.7,.15,.15,3.8,1.3,'#9db4a6');box(-2.7,1.95,.15,1.5,.16,.8,'#bca27e');box(1,1.95,.15,1.8,.16,.8,'#bca27e');box(-2.4,-1.35,.16,2.2,1.2,.04,'#c8c7a6');box(.45,-1.1,.15,1.6,.65,.8,'#a3835f');box(.65,.25,.15,1.3,.6,.7,'#ba9770');box(-2.3,.2,.15,.55,.55,.6,'#a78961');box(-1.1,.2,.15,.55,.55,.6,'#a78961');box(-2.5,-1.52,1.8,3.6,.12,.5,'#256660');let sign=iso(-.8,-1.38,2.05);ctx.fillStyle='#fff7dd';ctx.textAlign='center';ctx.font='bold '+Math.max(10,scale*.27)+'px system-ui';ctx.fillText('LAVASH HOUSE',sign.x,sign.y);
+neighborhood(night);
+storeInterior(night);
 let prepared=d.prepared_kg+d.old_kg,remaining=Math.max(0,prepared-d.orders_sold*VIEW.portion*progress);for(let i=0;i<Math.ceil(remaining);i++)box(.55+(i%5)*.24,-.94+Math.floor(i/5)*.12,1,.18,.09,.08,'#d6a95f');label(1.3,-.2,1.7,remaining.toFixed(1)+' / '+prepared.toFixed(1)+' kg');person(1.8,-.45,{uuid:'aaa',occupation:'cook',sex:'남자'},null,false);box(1.78,-.46,.35,.32,.2,.38,'#f1e9d4');
 for(let k=0;k<4;k++){let x=-8+k*5;box(x,2.4,0,.14,.14,1.6,'#746d52');box(x-.42,2.05,1.3,.9,.8,.7,'#76917a');if(d.rain)box(x+1,5.2,.02,.8,.4,.025,'#9aaeb0')}
-let people=Math.min(VIEW.people,Math.ceil(d.potential_customers/8));for(let i=0;i<people;i++){let phase=(progress*2+i/people)%1,fromLeft=i%2===0,x=phase<.55?lerp(fromLeft?-8:8,0,phase/.55):lerp(0,fromLeft?8:-8,(phase-.55)/.45),y=phase<.55?lerp(4.7,1.3,phase/.55):lerp(1.3,4.7,(phase-.55)/.45),result=phase>.48&&phase<.72?(i/people<d.orders_sold/d.potential_customers?'served':'lost'):null;let p=person(x,y,personas[(i+di*VIEW.people)%personas.length],result,d.rain);if(p&&i<2){ctx.font='10px system-ui';let words=result==='served'?'Lavash, please!':'Sold out?';ctx.fillStyle='#fffdf5';ctx.fillRect(p.x-40,p.y-29,80,17);ctx.fillStyle='#315552';ctx.fillText(words,p.x,p.y-17)}}
+storefront(night);storeRoof();
+let people=Math.min(VIEW.people,Math.ceil(d.potential_customers/8));
+for(let i=0;i<people;i++){
+  const phase=(progress*PEDESTRIANS.cyclesPerDay+i/people)%1;
+  const {x,y,groundZ}=pedestrianPosition(phase,i%2===0);
+  const result=phase>.5&&y<=PEDESTRIANS.doorY?(i/people<d.orders_sold/d.potential_customers?'served':'lost'):null;
+  const p=person(x,y,personas[(i+di*VIEW.people)%personas.length],result,d.rain,groundZ);
+  if(p&&i<2){ctx.font='10px system-ui';let words=result==='served'?'Lavash, please!':'Sold out?';ctx.fillStyle='#fffdf5';ctx.fillRect(p.x-40,p.y-29,80,17);ctx.fillStyle='#315552';ctx.fillText(words,p.x,p.y-17)}
+}
+streetTraffic();
 if(d.rain){ctx.strokeStyle='#d2e3ed99';ctx.lineWidth=1;for(let i=0;i<90;i++){let x=(i*89+timestamp*.08)%w,y=(i*137+timestamp*.2)%h;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-4,y+12);ctx.stroke()}}if(night>0){ctx.fillStyle='rgba(12,27,53,'+night*.32+')';ctx.fillRect(0,0,w,h)}let currentHour=Math.floor(hour),currentMinute=Math.floor(minute)%60;$('weatherLabel').textContent=(d.rain?'☂ Rain':night>.65?'☾ Clear':'☀ Clear')+' · '+num(d.temperature_min_c)+'–'+num(d.temperature_max_c)+' °C · '+String(currentHour).padStart(2,'0')+':'+String(currentMinute).padStart(2,'0');requestAnimationFrame(draw)}
 function resize(){w=innerWidth;h=innerHeight;canvas.width=w*devicePixelRatio;canvas.height=h*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
-$('record').onchange=setRecord;$('episode').onchange=setEpisode;$('previous').onclick=()=>jump(di-1);$('next').onclick=()=>jump(di+1);$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play'};addEventListener('resize',resize);resize();requestAnimationFrame(draw);
-Promise.all([fetch('data/replay.json').then(r=>{if(!r.ok)throw Error('Replay unavailable');return r.json()}),fetch('data/personas.json').then(r=>r.json())]).then(([replay,profiles])=>{data=replay;personas=profiles;$('record').replaceChildren(...data.records.map((r,i)=>new Option(r.name.replaceAll('_',' '),i)));$('record').value=data.records.some(r=>r.name==='ppo_v1')?data.records.findIndex(r=>r.name==='ppo_v1'):data.records.findIndex(r=>r.name==='stock_aware');setRecord();$('status').remove()}).catch(error=>{$('status').textContent='Replay could not load. Open this page through a local web server after running the simulation. '+error.message});
+$('record').onchange = setRecord;
+$('compareRecord').onchange = () => {
+  renderMetrics(data.records[ri], comparisonRecord());
+  renderCharts();
+};
+$('episode').onchange = setEpisode;
+$('previous').onclick = () => jump(di - 1);
+$('next').onclick = () => jump(di + 1);
+$('play').onclick = () => {
+  if (!data) return;
+  playing = !playing;
+  $('play').textContent = playing ? 'Pause' : 'Play';
+};
+addEventListener('resize', () => {
+  resize();
+  if (data) renderCharts();
+});
+resize();
+requestAnimationFrame(draw);
+
+async function readReplayFile(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw Error(url + ' unavailable');
+  return response.json();
+}
+Promise.all([
+  readReplayFile('data/replay.json'),
+  readReplayFile('data/personas.json'),
+  readReplayFile('data/reward_comparison.json'),
+]).then(([replay, profiles, supplemental]) => {
+  const recordedNames = new Set(replay.records.map(record => record.name));
+  const supplementalNames = new Set(supplemental.records.map(record => record.name));
+  for (const [name, curve] of Object.entries(supplemental.learning_curves)) {
+    if (!recordedNames.has(name) || !supplementalNames.has(name)) learningCurves[name] = curve;
+  }
+  Object.assign(learningCurves, replay.learning_curves);
+  const records = [...replay.records, ...supplemental.records.filter(record => !recordedNames.has(record.name))];
+  data = { ...replay, records };
+  personas = profiles;
+  for (const id of ['record', 'compareRecord']) {
+    $(id).replaceChildren(...records.map((record, index) => new Option(recordLabel(record), index)));
+  }
+  const v3 = records.findIndex(record => record.name === 'ppo_v3');
+  const v2 = records.findIndex(record => record.name === 'ppo_v2');
+  const v1 = records.findIndex(record => record.name === 'ppo_v1');
+  $('record').value = v3 >= 0 ? v3 : v2 >= 0 ? v2 : Math.max(v1, 0);
+  $('compareRecord').value = Math.max(v1, 0);
+  $('recordNotice').hidden = v3 >= 0;
+  $('recordNotice').textContent = v2 >= 0
+    ? 'V2 improved profit but exceeded the waste limit. V1 remains accepted.'
+    : 'A revised-policy replay is unavailable.';
+  setRecord();
+  $('status').remove();
+}).catch(error => {
+  $('status').textContent = 'Replay could not load. Open this page through a local web server after running the simulation. ' + error.message;
+});
 </script>
 </html>
